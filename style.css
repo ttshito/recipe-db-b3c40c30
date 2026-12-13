@@ -85,7 +85,7 @@ button { cursor: pointer; }
 @media (prefers-color-scheme: dark) { .clear-sel { --clear-bg: #6aa9ec; --clear-fg: #0f1b29; } }
 #sel-clear { float: right; }
 #sel-clear .clear-sel { font-size: 12px; padding: 3px 10px; }
-.selected .clear-sel, .controls .clear-sel { margin-left: auto; }
+.selected .clear-sel { margin-left: auto; }
 
 /* ---------- layout ---------- */
 .layout {

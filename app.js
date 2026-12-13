@@ -1,6 +1,6 @@
 'use strict';
 
-const BUILD = '20261213-1710';   // release.sh が書き換える。データ取得のキャッシュ避けと版表示に使う
+const BUILD = '20261213-1716';   // release.sh が書き換える。データ取得のキャッシュ避けと版表示に使う
 
 // ページごとの設定。全動画版（all/index.html）は window.SITE で上書きする
 const SITE = Object.assign({
@@ -415,7 +415,6 @@ function renderControls() {
     <label>並び順
       <select id="sort">${sortOpts.map(([v, l]) => `<option value="${v}" ${state.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
     </label>
-    ${state.sel.size ? clearSelBtn() : ''}
     ${filtersHtml()}`;
 }
 
@@ -436,7 +435,7 @@ function filtersHtml() {
   </details>`;
 }
 
-// 「選択をクリア」ボタン。よく使うので目立つ見た目で、操作バー・具材パネル見出し・選択タグの右に出す
+// 「選択をクリア」ボタン。よく使うので目立つ見た目で、具材パネル見出しと選択タグの右に出す
 const clearSelBtn = () => `<button type="button" class="clear-sel" data-clear-sel title="選んだ具材をすべて外す">✕ 選択をクリア（${state.sel.size}品）</button>`;
 
 function renderSelected() {
