@@ -1,6 +1,6 @@
 'use strict';
 
-const BUILD = '20261213-1653';   // release.sh が書き換える。データ取得のキャッシュ避けと版表示に使う
+const BUILD = '20261213-1657';   // release.sh が書き換える。データ取得のキャッシュ避けと版表示に使う
 
 // ページごとの設定。全動画版（all/index.html）は window.SITE で上書きする
 const SITE = Object.assign({
@@ -228,6 +228,7 @@ async function load() {
     const v = variants[n] ?? n;
     return DERIVED[v] ?? v;
   };
+  db.norm = norm;   // 共有URL・保存状態の旧名（統一前の表記）を今の名前に読み替えるのにも使う
 
   for (const g of synonyms.synonymGroups) {
     const members = [...new Set(g.members.map(norm))];
@@ -924,8 +925,10 @@ function toParams() {
 
 function fromParams(p) {
   if (p.has('m')) state.mode = ['search', 'list'].includes(p.get('m')) ? p.get('m') : 'make';
-  if (p.has('i')) state.sel = new Set(p.get('i').split(',').filter(n => db.items.has(n)));
-  state.must = new Set((p.get('use') ?? '').split(',').filter(n => state.sel.has(n)));
+  // 表記統一で名前が変わった具材も、古いURLのまま開けるように今の名前へ読み替える
+  const names = k => (p.get(k) ?? '').split(',').filter(Boolean).map(db.norm).filter(n => db.items.has(n));
+  if (p.has('i')) state.sel = new Set(names('i'));
+  state.must = new Set(names('use').filter(n => state.sel.has(n)));
   if (p.has('syn')) state.syn = p.get('syn') !== '0';
   state.synOff = new Set((p.get('synoff') ?? '').split(',').filter(id => db.groups.has(id)));
   ui.advOpen = p.get('adv') === '1';
