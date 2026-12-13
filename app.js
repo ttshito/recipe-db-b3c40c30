@@ -1,6 +1,6 @@
 'use strict';
 
-const BUILD = '20261022-2254';   // release.sh が書き換える。データ取得のキャッシュ避けと版表示に使う
+const BUILD = '20261213-1632';   // release.sh が書き換える。データ取得のキャッシュ避けと版表示に使う
 
 // ページごとの設定。全動画版（all/index.html）は window.SITE で上書きする
 const SITE = Object.assign({
@@ -414,7 +414,7 @@ function renderControls() {
     <label>並び順
       <select id="sort">${sortOpts.map(([v, l]) => `<option value="${v}" ${state.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
     </label>
-    ${state.sel.size ? `<button id="clear" class="ghost small">選択をクリア（${state.sel.size}品）</button>` : ''}
+    ${state.sel.size ? clearSelBtn() : ''}
     ${filtersHtml()}`;
 }
 
@@ -435,8 +435,12 @@ function filtersHtml() {
   </details>`;
 }
 
+// 「選択をクリア」ボタン。よく使うので目立つ見た目で、操作バー・具材パネル見出し・選択タグの右に出す
+const clearSelBtn = () => `<button type="button" class="clear-sel" data-clear-sel title="選んだ具材をすべて外す">✕ 選択をクリア（${state.sel.size}品）</button>`;
+
 function renderSelected() {
   $('#sel-count').textContent = state.sel.size ? `${state.sel.size}品` : '';
+  $('#sel-clear').innerHTML = state.sel.size ? clearSelBtn() : '';
   if (!state.sel.size) { $('#selected').innerHTML = ''; return; }
   const star = state.mode === 'make';
   const tag = n => {
@@ -452,7 +456,8 @@ function renderSelected() {
   $('#selected').innerHTML = shown.map(tag).join('')
     + (seas.length ? (ui.seasTags
       ? seas.map(tag).join('') + `<button class="tag-more" data-seastags="0">調味料をまとめる ▲</button>`
-      : `<button class="tag-more" data-seastags="1">調味料 ${seas.length}品 ▼</button>`) : '');
+      : `<button class="tag-more" data-seastags="1">調味料 ${seas.length}品 ▼</button>`) : '')
+    + clearSelBtn();
 }
 
 // 具材パネルの表示単位。同義グループがONなら、そのメンバーは1つのボタンにまとめる
@@ -1062,6 +1067,15 @@ function bind() {
       toast(`${state.course === 'all' ? 'すべて' : COURSE_LABEL[state.course]}（${ui.courseCounts[state.course]} 件）`);
   }, { passive: true });
 
+  // 「選択をクリア」はどこに置いたものでも同じ動き。見出し(summary)内のものは開閉させない
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-clear-sel]')) return;
+    e.preventDefault(); e.stopPropagation();
+    const n = state.sel.size;
+    state.sel.clear(); state.must.clear(); render();
+    if (n) toast(`選択をクリアしました（${n}品）`);
+  }, true);
+
   $('#selected').addEventListener('click', e => {
     const n = e.target.dataset.rm;
     if (n) { state.sel.delete(n); state.must.delete(n); render(); return; }
@@ -1079,7 +1093,6 @@ function bind() {
   });
 
   $('#controls').addEventListener('click', e => {
-    if (e.target.id === 'clear') { state.sel.clear(); state.must.clear(); render(); return; }
     const b = e.target.closest('#max button');
     if (b) { state.maxMissing = Number(b.dataset.n); render(); }
   });

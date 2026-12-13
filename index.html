@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <title>レシピ検索ツール</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
-<link rel="stylesheet" href="style.css?v=20261022-2254">
+<link rel="stylesheet" href="style.css?v=20261213-1632">
 </head>
 <body>
 <header class="topbar">
-  <h1>レシピ検索ツール <span class="sub">再生リスト版 <a href="all/">全動画版 →</a></span></h1>
+  <h1>レシピ検索ツール <span class="sub">全動画版 <a href="playlist/">再生リスト版 →</a></span></h1>
   <nav class="tabs" role="tablist">
     <button role="tab" data-mode="make">冷蔵庫<span class="tl">から作れる料理</span></button>
     <button role="tab" data-mode="search">具材で検索<span class="tl"> (AND)</span></button>
@@ -27,7 +27,7 @@
 <main class="layout">
   <aside class="panel" id="panel">
     <details open id="panel-details">
-      <summary>具材を選ぶ <span id="sel-count" class="count"></span></summary>
+      <summary>具材を選ぶ <span id="sel-count" class="count"></span><span id="sel-clear"></span></summary>
       <div class="panel-tools">
         <input type="search" id="ing-filter" placeholder="具材名で絞り込み">
       </div>
@@ -47,6 +47,7 @@
 
 <footer class="notice">
   <p><strong>テスト版・非公式のファンメイド検索ツールです。</strong>動画の制作者・YouTube とは関係ありません。</p>
+  <p>全動画版: チャンネルの全動画のうち、説明文に材料が載っているものを収録しています（2026-10-21 取得）。材料は自動抽出のため、誤りが含まれることがあります。</p>
   <p>動画タイトル・サムネイル・レシピの権利は各動画の制作者に帰属します。サムネイルは YouTube から直接表示しており、このサイトには保存していません。</p>
   <p>ここに載せているのは、動画説明文から抽出した<strong>材料と分量の一覧だけ</strong>です。作り方は各動画でご覧ください。</p>
   <p>権利者の方からご連絡をいただいた場合は、速やかに該当部分を削除します（連絡先はテスト案内をお送りした配布者まで）。</p>
@@ -56,6 +57,10 @@
 
 <div id="toast" class="toast" hidden></div>
 <button id="to-top" class="to-top" hidden aria-label="いちばん上へ戻る">↑</button>
-<script src="app.js?v=20261022-2254"></script>
+<script>
+  // 全動画版の設定（app.js の SITE を上書き）
+  window.SITE = { data: 'data-all/', key: '-all', hideEmpty: true, shorts: true, pageSize: 60 };
+</script>
+<script src="app.js?v=20261213-1632"></script>
 </body>
 </html>
