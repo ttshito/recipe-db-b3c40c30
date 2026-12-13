@@ -73,18 +73,19 @@ button { cursor: pointer; }
 .ghost:hover { background: var(--surface-2); }
 .small { font-size: 12px; padding: 3px 9px; }
 
-/* 選択をクリア: よく使うので塗りつぶしで目立たせる */
+/* 選択をクリア: よく使うので、テーマ色(オレンジ)と被らない濃い青の塗りで目立たせ、各所の右端に置く */
 .clear-sel {
+  --clear-bg: #1f5fa8; --clear-fg: #fff;
   display: inline-flex; align-items: center; gap: 2px; white-space: nowrap;
-  border: 0; background: var(--warn); color: #fff; font-weight: 600; font-size: 13px;
+  border: 0; background: var(--clear-bg); color: var(--clear-fg); font-weight: 600; font-size: 13px;
   border-radius: 999px; padding: 4px 12px; box-shadow: var(--shadow); cursor: pointer;
 }
-.clear-sel:hover { filter: brightness(1.1); }
+.clear-sel:hover { filter: brightness(1.15); }
 .clear-sel:active { transform: translateY(1px); }
-@media (prefers-color-scheme: dark) { .clear-sel { color: #1a1816; } }
-#sel-clear:not(:empty) { margin-left: 8px; }
-#sel-clear .clear-sel { font-size: 12px; padding: 3px 10px; vertical-align: 1px; }
-.selected .clear-sel { margin-left: 4px; }
+@media (prefers-color-scheme: dark) { .clear-sel { --clear-bg: #6aa9ec; --clear-fg: #0f1b29; } }
+#sel-clear { float: right; }
+#sel-clear .clear-sel { font-size: 12px; padding: 3px 10px; }
+.selected .clear-sel, .controls .clear-sel { margin-left: auto; }
 
 /* ---------- layout ---------- */
 .layout {
@@ -160,7 +161,6 @@ button { cursor: pointer; }
   padding: 10px 14px;
 }
 .controls label, .controls .ctl { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
-.controls #clear { margin-left: auto; }
 .controls input[type="search"] {
   padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); min-width: 200px;
 }
